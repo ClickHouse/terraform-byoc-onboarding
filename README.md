@@ -8,6 +8,7 @@ See terraform modules for supported cloud:
 - [GCP](./modules/gcp/)
 - [Azure](./modules/azure/)
   - [Azure per-infra IAM](./modules/azure-per-infra-iam/) (bring-your-own-IAM)
+- [GCP bring your own IAM organization constraint (optional)](./modules/gcp-byo-iam-org-constraint/)
 
 ## Releases
 
