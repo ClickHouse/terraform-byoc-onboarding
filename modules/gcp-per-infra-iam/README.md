@@ -53,7 +53,8 @@ The module also grants:
 - `roles/iam.serviceAccountTokenCreator` on `<spoken>-dp-mgmt` to the ClickHouse data plane management identities of `environment`. This is how ClickHouse acts as `<spoken>-dp-mgmt`.
 - `roles/iam.serviceAccountTokenCreator` on `<spoken>-tde-delegate` to those same identities. ClickHouse impersonates the TDE delegate in one hop. `<spoken>-dp-mgmt` has no token creator grant on the delegate. `<spoken>-clickhouse` also has token creator on the delegate, so the server can unwrap keys.
 - `roles/iam.serviceAccountUser` on `<spoken>-gke-node` to `clickhouse-management`. GKE node pools run as this service account. In this mode `modules/gcp` leaves `iam.serviceAccounts.actAs` out of `clickhouseCommonRole`.
-- `roles/container.clusterViewer` on the project to the ClickHouse data plane management and ArgoCD identities. They connect to the GKE control plane over the DNS-based endpoint.
+
+This module does not grant `roles/container.clusterViewer` to the ClickHouse data plane management and ArgoCD identities. These identities are the same for all infras of the project, so `modules/gcp` grants the role once on the project. A destroy of this module for one infra does not remove it.
 
 The module has no feature toggles. It always creates all service accounts and grants. A service account that is not used, or a grant on a key that does not exist, gives no access.
 

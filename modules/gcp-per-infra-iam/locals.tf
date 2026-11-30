@@ -18,8 +18,8 @@ locals {
   clickhouse_management_member = "serviceAccount:clickhouse-management@${var.project_id}.iam.gserviceaccount.com"
 
   # ClickHouse management cells of each environment. data-plane-management impersonates the
-  # dp-mgmt service account of the infra as the gke-mgmt identity of its cell. ArgoCD reaches the
-  # GKE cluster as the byoc-argocd identity of its cell.
+  # dp-mgmt service account of the infra as the gke-mgmt identity of its cell. Keep in sync with
+  # clickhouse_mgmt_cells in modules/gcp.
   mgmt_cells = {
     "production"  = ["asia-ne1", "asia-southeast1", "europe-west4", "us-central1", "us-east1"]
     "staging"     = ["us-central1"]
@@ -29,9 +29,6 @@ locals {
 
   dp_management_members = [
     for cell in local.mgmt_cells[var.environment] : "serviceAccount:${cell}-gke-mgmt@${local.mgmt_project}.iam.gserviceaccount.com"
-  ]
-  argocd_members = [
-    for cell in local.mgmt_cells[var.environment] : "serviceAccount:${cell}-byoc-argocd@${local.mgmt_project}.iam.gserviceaccount.com"
   ]
 
   service_accounts = {

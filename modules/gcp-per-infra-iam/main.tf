@@ -63,16 +63,6 @@ resource "google_project_iam_member" "dp_mgmt_bucket_role" {
   }
 }
 
-# The ClickHouse data plane management and ArgoCD identities connect to the GKE control plane
-# over the DNS-based endpoint, which needs container.clusters.connect.
-resource "google_project_iam_member" "cluster_viewer" {
-  for_each = toset(concat(local.dp_management_members, local.argocd_members))
-
-  project = var.project_id
-  role    = "roles/container.clusterViewer"
-  member  = each.value
-}
-
 # ---------------------------------------------------------------------------------------------
 # Buckets.
 # ---------------------------------------------------------------------------------------------
