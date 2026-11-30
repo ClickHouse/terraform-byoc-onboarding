@@ -79,3 +79,16 @@ resource "google_project_iam_custom_role" "clickhouse_bucket_reader_role" {
     "storage.buckets.get",
   ]
 }
+
+# The ClickHouse data plane management (gke-mgmt) and ArgoCD (byoc-argocd) identities of each
+# ClickHouse management cell connect to the GKE control plane of each infra over the DNS-based
+# endpoint, which needs container.clusters.connect. These identities are the same for all infras
+# of the project, so this module grants the role once on the project. If the gcp-per-infra-iam
+# module granted it, a destroy for one infra would remove the grant for all other infras.
+resource "google_project_iam_member" "clickhouse_byo_iam_cluster_viewer" {
+  for_each   = var.include_iam_write_permissions ? toset([]) : toset(local.clickhouse_gke_connect_members)
+  depends_on = [google_project_service.cloud_resource_manager]
+  project    = var.project_id
+  role       = "roles/container.clusterViewer"
+  member     = each.value
+}

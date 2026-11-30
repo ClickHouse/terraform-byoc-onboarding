@@ -74,6 +74,21 @@ locals {
     "iam.roles.update",
   ]
 
+  # Bring your own IAM: the ClickHouse management cells of each environment. The gke-mgmt and
+  # byoc-argocd identities of each cell get roles/container.clusterViewer on the project.
+  # Keep in sync with clickhouse_crossplane_sa_map and with the gcp-per-infra-iam module.
+  clickhouse_mgmt_cells = {
+    "production"  = ["asia-ne1", "asia-southeast1", "europe-west4", "us-central1", "us-east1"]
+    "staging"     = ["us-central1"]
+    "development" = ["us-east1"]
+  }
+  clickhouse_gke_connect_members = flatten([
+    for cell in local.clickhouse_mgmt_cells[var.environment] : [
+      "serviceAccount:${cell}-gke-mgmt@dataplane-${var.environment}.iam.gserviceaccount.com",
+      "serviceAccount:${cell}-byoc-argocd@dataplane-${var.environment}.iam.gserviceaccount.com",
+    ]
+  ])
+
   clickhouse_crossplane_sa_map = {
     "production" = [
       # asia-ne1 = asia-northeast1 (Tokyo); this region's SAs use the short cell naming scheme
