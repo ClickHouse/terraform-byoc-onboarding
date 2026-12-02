@@ -95,7 +95,7 @@ resource "aws_iam_role" "clickhouse_management_role" {
   permissions_boundary = var.permissions_boundary
   tags = {
     clickhouse-byoc = "true"
-    version         = "2.1.56-4610cf8"
+    version         = "2.1.58-19512b1"
   }
 }
 data "aws_iam_policy_document" "base_policy" {
@@ -253,42 +253,6 @@ data "aws_iam_policy_document" "iam_base_managed_policy" {
   }
   statement {
     actions = [
-      "iam:TagOpenIDConnectProvider",
-      "iam:UntagOpenIDConnectProvider",
-      "iam:UpdateOpenIDConnectProviderThumbprint",
-      "iam:DeleteOpenIDConnectProvider"
-    ]
-    effect = "Allow"
-    resources = [
-      "arn:aws:iam::*:oidc-provider/*"
-    ]
-    condition {
-      test = "StringEquals"
-      values = [
-        "true"
-      ]
-      variable = "aws:ResourceTag/clickhouse-byoc"
-    }
-  }
-  statement {
-    actions = [
-      "iam:CreateOpenIDConnectProvider",
-      "iam:TagOpenIDConnectProvider"
-    ]
-    effect = "Allow"
-    resources = [
-      "arn:aws:iam::*:oidc-provider/*"
-    ]
-    condition {
-      test = "StringEquals"
-      values = [
-        "true"
-      ]
-      variable = "aws:RequestTag/clickhouse-byoc"
-    }
-  }
-  statement {
-    actions = [
       "iam:ListInstanceProfilesForRole"
     ]
     effect = "Allow"
@@ -438,6 +402,42 @@ data "aws_iam_policy_document" "iam_extended_managed_policy" {
     effect = "Allow"
     resources = [
       "arn:aws:iam::*:instance-profile/*"
+    ]
+    condition {
+      test = "StringEquals"
+      values = [
+        "true"
+      ]
+      variable = "aws:ResourceTag/clickhouse-byoc"
+    }
+  }
+  statement {
+    actions = [
+      "iam:CreateOpenIDConnectProvider",
+      "iam:TagOpenIDConnectProvider"
+    ]
+    effect = "Allow"
+    resources = [
+      "arn:aws:iam::*:oidc-provider/*"
+    ]
+    condition {
+      test = "StringEquals"
+      values = [
+        "true"
+      ]
+      variable = "aws:RequestTag/clickhouse-byoc"
+    }
+  }
+  statement {
+    actions = [
+      "iam:TagOpenIDConnectProvider",
+      "iam:UntagOpenIDConnectProvider",
+      "iam:UpdateOpenIDConnectProviderThumbprint",
+      "iam:DeleteOpenIDConnectProvider"
+    ]
+    effect = "Allow"
+    resources = [
+      "arn:aws:iam::*:oidc-provider/*"
     ]
     condition {
       test = "StringEquals"

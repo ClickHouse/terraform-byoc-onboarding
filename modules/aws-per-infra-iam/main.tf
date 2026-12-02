@@ -116,7 +116,7 @@ resource "aws_iam_role" "role_k8s_control_plane" {
   permissions_boundary = var.permissions_boundary
   tags = {
     clickhouse-byoc = "true"
-    version         = "2.1.56-730beb1"
+    version         = "2.1.58-2f3efab"
   }
 }
 resource "aws_iam_role_policy_attachment" "managed_policy_k8s_control_plane_amazon_eks_cluster_policy" {
@@ -173,7 +173,7 @@ resource "aws_iam_role" "role_k8s_worker" {
   permissions_boundary = var.permissions_boundary
   tags = {
     clickhouse-byoc = "true"
-    version         = "2.1.56-730beb1"
+    version         = "2.1.58-2f3efab"
   }
 }
 resource "aws_iam_role_policy_attachment" "managed_policy_k8s_worker_amazon_eks_worker_node_policy" {
@@ -210,7 +210,7 @@ resource "aws_iam_role" "role_load_balancer_controller" {
   permissions_boundary = var.permissions_boundary
   tags = {
     clickhouse-byoc = "true"
-    version         = "2.1.56-730beb1"
+    version         = "2.1.58-2f3efab"
   }
 }
 data "aws_iam_policy_document" "inline_policy_load_balancer_controller_lb_controller_iam_policy" {
@@ -532,7 +532,7 @@ resource "aws_iam_role" "role_ebs_csi_driver" {
   permissions_boundary = var.permissions_boundary
   tags = {
     clickhouse-byoc = "true"
-    version         = "2.1.56-730beb1"
+    version         = "2.1.58-2f3efab"
   }
 }
 data "aws_iam_policy_document" "inline_policy_ebs_csi_driver_ebscsi_driver_policy" {
@@ -798,7 +798,7 @@ resource "aws_iam_role" "role_cluster_autoscaler" {
   permissions_boundary = var.permissions_boundary
   tags = {
     clickhouse-byoc = "true"
-    version         = "2.1.56-730beb1"
+    version         = "2.1.58-2f3efab"
   }
 }
 data "aws_iam_policy_document" "inline_policy_cluster_autoscaler_eks_autoscaler_policy" {
@@ -832,7 +832,7 @@ resource "aws_iam_role" "role_karpenter_controller" {
   permissions_boundary = var.permissions_boundary
   tags = {
     clickhouse-byoc = "true"
-    version         = "2.1.56-730beb1"
+    version         = "2.1.58-2f3efab"
   }
   lifecycle {
     ignore_changes = [
@@ -1269,7 +1269,7 @@ resource "aws_iam_role" "role_karpenter_node" {
   permissions_boundary = var.permissions_boundary
   tags = {
     clickhouse-byoc = "true"
-    version         = "2.1.56-730beb1"
+    version         = "2.1.58-2f3efab"
   }
 }
 resource "aws_iam_instance_profile" "instance_profile_karpenter_node" {
@@ -1277,7 +1277,7 @@ resource "aws_iam_instance_profile" "instance_profile_karpenter_node" {
   role = aws_iam_role.role_karpenter_node.name
   tags = {
     clickhouse-byoc = "true"
-    version         = "2.1.56-730beb1"
+    version         = "2.1.58-2f3efab"
   }
 }
 resource "aws_iam_role_policy_attachment" "managed_policy_karpenter_node_amazon_eks_worker_node_policy" {
@@ -1318,7 +1318,7 @@ resource "aws_iam_role" "role_state_exporter" {
   permissions_boundary = var.permissions_boundary
   tags = {
     clickhouse-byoc = "true"
-    version         = "2.1.56-730beb1"
+    version         = "2.1.58-2f3efab"
   }
 }
 data "aws_iam_policy_document" "inline_policy_state_exporter_state_exporter_policy" {
@@ -1344,7 +1344,7 @@ resource "aws_iam_role" "role_thanos" {
   permissions_boundary = var.permissions_boundary
   tags = {
     clickhouse-byoc = "true"
-    version         = "2.1.56-730beb1"
+    version         = "2.1.58-2f3efab"
   }
 }
 data "aws_iam_policy_document" "inline_policy_thanos_thanos_policy" {
@@ -1374,7 +1374,7 @@ resource "aws_iam_role" "role_clickhouse_scraper" {
   permissions_boundary = var.permissions_boundary
   tags = {
     clickhouse-byoc = "true"
-    version         = "2.1.56-730beb1"
+    version         = "2.1.58-2f3efab"
   }
 }
 data "aws_iam_policy_document" "inline_policy_clickhouse_scraper_scraper_billing_bucket_assume_role_policy" {
@@ -1401,7 +1401,7 @@ resource "aws_iam_role" "role_kube_metric_forwarder_asc" {
   permissions_boundary = var.permissions_boundary
   tags = {
     clickhouse-byoc = "true"
-    version         = "2.1.56-730beb1"
+    version         = "2.1.58-2f3efab"
   }
   lifecycle {
     ignore_changes = [
@@ -1432,7 +1432,7 @@ resource "aws_iam_role" "role_clickhouse_s3_access" {
   permissions_boundary = var.permissions_boundary
   tags = {
     clickhouse-byoc = "true"
-    version         = "2.1.56-730beb1"
+    version         = "2.1.58-2f3efab"
   }
 }
 data "aws_iam_policy_document" "billing_bucket_assume_role_policy" {
@@ -1561,7 +1561,7 @@ resource "aws_iam_role" "role_data_plane_management" {
   permissions_boundary = var.permissions_boundary
   tags = {
     clickhouse-byoc = "true"
-    version         = "2.1.56-730beb1"
+    version         = "2.1.58-2f3efab"
   }
 }
 data "aws_iam_policy_document" "data_plane_management_policy" {
@@ -1598,12 +1598,12 @@ data "aws_iam_policy_document" "data_plane_management_policy" {
     ]
     effect = "Allow"
     resources = [
-      "arn:aws:s3:::*.*.aws.clickhouse.cloud-shared",
-      "arn:aws:s3:::*.*.aws.clickhouse.cloud-backup",
-      "arn:aws:s3:::*.*.aws.clickhouse.cloud-monitoring",
-      "arn:aws:s3:::*.*.aws.clickhouse.cloud-shared/*",
-      "arn:aws:s3:::*.*.aws.clickhouse.cloud-backup/*",
-      "arn:aws:s3:::*.*.aws.clickhouse.cloud-monitoring/*"
+      "arn:aws:s3:::*.${var.region}.aws.clickhouse.cloud-shared",
+      "arn:aws:s3:::*.${var.region}.aws.clickhouse.cloud-backup",
+      "arn:aws:s3:::*.${var.region}.aws.clickhouse.cloud-monitoring",
+      "arn:aws:s3:::*.${var.region}.aws.clickhouse.cloud-shared/*",
+      "arn:aws:s3:::*.${var.region}.aws.clickhouse.cloud-backup/*",
+      "arn:aws:s3:::*.${var.region}.aws.clickhouse.cloud-monitoring/*"
     ]
   }
   statement {
@@ -1685,7 +1685,7 @@ resource "aws_iam_role" "role_tde_delegate" {
   permissions_boundary = var.permissions_boundary
   tags = {
     clickhouse-byoc = "true"
-    version         = "2.1.56-730beb1"
+    version         = "2.1.58-2f3efab"
   }
   depends_on = [
     "aws_iam_role.role_data_plane_management",
@@ -1714,7 +1714,7 @@ resource "aws_iam_role" "role_argocd" {
   permissions_boundary = var.permissions_boundary
   tags = {
     clickhouse-byoc = "true"
-    version         = "2.1.56-730beb1"
+    version         = "2.1.58-2f3efab"
   }
 }
 
