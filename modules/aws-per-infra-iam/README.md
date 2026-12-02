@@ -5,8 +5,8 @@
 > Manual edits will be overwritten by the next sync.
 
 This Terraform module provisions the per-infrastructure IAM roles (EKS pod
-identity roles, the ClickHouse S3 access role, and the data-plane management
-role) and the Karpenter node instance profile required to run a ClickHouse BYOC
+identity roles, the ClickHouse S3 access role, the data-plane management role
+and the ArgoCD role) and the Karpenter node instance profile required to run a ClickHouse BYOC
 (Bring Your Own Cloud) deployment in a specific AWS region.
 
 > [!IMPORTANT]
@@ -83,9 +83,30 @@ in subnet ARNs; the module looks the owner up from `vpc_id` so that Karpenter is
 allowed to launch nodes into those subnets. Without it, Karpenter cannot launch
 any nodes and ClickHouse services stay pending.
 
+## ArgoCD role
+
+ClickHouse ArgoCD deploys into the BYOC EKS cluster by assuming
+`/clickhouse/<spoken_name>-<region>-argocd`. The role trusts only the ClickHouse
+management ArgoCD role and has no IAM policies; its access to the cluster comes
+from an EKS `aws-auth` mapping that ClickHouse adds, so the role grants nothing
+until ClickHouse switches the infra to ArgoCD IAM authentication. Once it does,
+a missing role cuts ArgoCD off from the cluster.
+
+If ClickHouse already created the role in your account, import it rather than
+creating it:
+
+```hcl
+import {
+  to = module.clickhouse_per_infra_iam.aws_iam_role.role_argocd
+  id = "<spoken-name>-<region>-argocd"
+}
+```
+
 ## Outputs
 
 | Name                            | Description                                       |
 | ------------------------------- | ------------------------------------------------- |
 | `data_plane_management_role_arn`| ARN of the created data-plane management role.    |
 | `ch_s3_role_arn`                | ARN of the created ClickHouse S3 access role.     |
+| `tde_delegate_role_arn`         | ARN of the created TDE delegate role.             |
+| `argocd_role_arn`               | ARN of the created ArgoCD role.                   |
