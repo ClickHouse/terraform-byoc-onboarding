@@ -6,6 +6,8 @@ locals {
   wi_principal     = "principal://iam.googleapis.com/projects/${var.project_number}/locations/global/workloadIdentityPools/${local.wi_pool}/subject/ns/"
   wi_member_legacy = "serviceAccount:${local.wi_pool}[${var.workload_identity_namespace_prefix}"
   wi_member_new    = "${local.wi_principal}${var.workload_identity_namespace_prefix}"
+  # Legacy form of the project pool, for all namespaces.
+  wi_member_legacy_any = "serviceAccount:${local.wi_pool}["
 
   # Constraint names are unique in the organization, so they carry the project number.
   # Names: custom. followed by letters and digits only, at most 70 characters after custom.
@@ -31,13 +33,13 @@ locals {
 
   storage_role_match = length(var.storage_custom_roles) == 0 ? "RoleNameStartsWith(binding.role, ['roles/storage.'])" : "(RoleNameStartsWith(binding.role, ['roles/storage.']) || RoleNameMatches(binding.role, [${join(", ", formatlist("'%s'", var.storage_custom_roles))}]))"
 
-  storage_member_match = length(var.storage_allowed_members) == 0 ? "MemberSubjectStartsWith(member, ['${local.wi_member_new}'])" : "(MemberSubjectStartsWith(member, ['${local.wi_member_new}']) || MemberSubjectMatches(member, [${join(", ", formatlist("'%s'", var.storage_allowed_members))}]))"
+  storage_member_match = length(var.storage_allowed_members) == 0 ? "MemberSubjectStartsWith(member, ['${local.wi_member_legacy}', '${local.wi_member_new}'])" : "(MemberSubjectStartsWith(member, ['${local.wi_member_legacy}', '${local.wi_member_new}']) || MemberSubjectMatches(member, [${join(", ", formatlist("'%s'", var.storage_allowed_members))}]))"
 
-  # UNVERIFIED (pending the TC-BUCKET tests): that the constraint applies to bucket allow
+  # UNVERIFIED (pending the bucket tests): that the constraint applies to bucket allow
   # policies, and that this condition shape is accepted.
   storage_condition = "resource.bindings.all(binding, !${local.storage_role_match} || binding.members.all(member, ${local.storage_member_match}))"
 
-  storage_admin_condition = "resource.bindings.all(binding, !RoleNameMatches(binding.role, [${join(", ", formatlist("'%s'", var.storage_policy_admin_roles))}]) || binding.members.all(member, !MemberSubjectStartsWith(member, ['principal://'])))"
+  storage_admin_condition = "resource.bindings.all(binding, !RoleNameMatches(binding.role, [${join(", ", formatlist("'%s'", var.storage_policy_admin_roles))}]) || binding.members.all(member, !MemberSubjectStartsWith(member, ['${local.wi_member_legacy_any}', 'principal://'])))"
 
   constraints = merge(
     {
@@ -64,7 +66,7 @@ locals {
       storage_admin = {
         name         = local.storage_admin_name
         display_name = "ClickHouse BYOC: no bucket policy admin for workloads (unverified)"
-        description  = "Roles that can change bucket allow policies cannot be granted to principal:// members."
+        description  = "Roles that can change bucket allow policies cannot be granted to principal:// members, or to Kubernetes service accounts of the Workload Identity pool of project ${var.project_id} in the serviceAccount: form."
         condition    = local.storage_admin_condition
       }
     } : {},

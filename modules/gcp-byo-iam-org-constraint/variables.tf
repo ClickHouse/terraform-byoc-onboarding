@@ -70,7 +70,7 @@ variable "storage_custom_roles" {
 
 variable "storage_policy_admin_roles" {
   type        = list(string)
-  description = "(Optional) Roles that can change bucket allow policies. When `enable_storage_member_rule` is `true`, these roles cannot be granted to a Workload Identity member, so a pod cannot change bucket allow policies."
+  description = "(Optional) Roles that can change bucket allow policies. When `enable_storage_member_rule` is `true`, these roles cannot be granted to a `principal://` member, or to a Workload Identity member of the project in the `serviceAccount:` form, so a pod cannot change bucket allow policies."
   default     = ["roles/storage.admin", "roles/storage.legacyBucketOwner"]
 }
 

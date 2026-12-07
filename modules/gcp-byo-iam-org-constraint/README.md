@@ -102,7 +102,7 @@ UNVERIFIED. Keep `enable_storage_member_rule = false`. This option is for a futu
 When `true`:
 
 - Every member of a `roles/storage.*` role, or of a role in `storage_custom_roles`, must be a Kubernetes service account of the project Workload Identity pool, or a member in `storage_allowed_members`. `allUsers` and `allAuthenticatedUsers` are denied.
-- The roles in `storage_policy_admin_roles` cannot be granted to a `principal://` member.
+- The roles in `storage_policy_admin_roles` cannot be granted to a `principal://` member, or to a Kubernetes service account of the project Workload Identity pool in the `serviceAccount:` form.
 
 Read this before you set it:
 
@@ -138,7 +138,7 @@ Read this before you set it:
 | enable_storage_member_rule | (Optional) UNVERIFIED. Restrict who can receive Cloud Storage roles | bool | `false` | no |
 | storage_allowed_members | (Optional) Exact members that can receive Cloud Storage roles when the storage rule is on | list(string) | `[]` | no |
 | storage_custom_roles | (Optional) Custom roles that the storage rule also covers | list(string) | `[]` | no |
-| storage_policy_admin_roles | (Optional) Roles that cannot be granted to `principal://` members when the storage rule is on | list(string) | `["roles/storage.admin", "roles/storage.legacyBucketOwner"]` | no |
+| storage_policy_admin_roles | (Optional) Roles that cannot be granted to `principal://` members or Workload Identity members when the storage rule is on | list(string) | `["roles/storage.admin", "roles/storage.legacyBucketOwner"]` | no |
 | enforce_public_access_prevention | (Optional) Enforce the managed `storage.publicAccessPrevention` constraint | bool | `false` | no |
 
 ## Outputs

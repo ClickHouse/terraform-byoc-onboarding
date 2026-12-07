@@ -152,6 +152,11 @@ moved {
 }
 
 moved {
+  from = google_org_policy_policy.this["token"]
+  to   = google_org_policy_policy.token
+}
+
+moved {
   from = google_org_policy_policy.this["storage"]
   to   = google_org_policy_policy.storage[0]
 }
