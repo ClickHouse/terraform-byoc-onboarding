@@ -1,5 +1,13 @@
 # ClickHouse BYOC Azure Onboarding — Per-Infra IAM
 
+> [!WARNING]
+> **Deprecated.** This module moved to
+> [`modules/per-infra-iam`](https://github.com/ClickHouse/terraform-azurerm-byoc-onboarding/tree/main/modules/per-infra-iam)
+> in ClickHouse/terraform-azurerm-byoc-onboarding and is published on the
+> Terraform Registry as `ClickHouse/byoc-onboarding/azurerm//modules/per-infra-iam`.
+> `v2.5.1` is the last release from this repository. See
+> [Migrating](../../README.md#migrating).
+
 This Terraform module creates the IAM resources of 1 ClickHouse BYOC infra in your Azure subscription. Use it for bring-your-own-IAM (BYO-IAM) onboarding. It creates the managed identities, the custom role definitions and the role assignments that ClickHouse otherwise creates when it provisions the infra.
 
 Use this module together with the [`azure`](../azure/) onboarding module, applied with `include_iam_write_permissions = false`. See [Bring your own IAM](../azure/README.md#bring-your-own-iam-byo-iam) for the permissions that ClickHouse keeps.

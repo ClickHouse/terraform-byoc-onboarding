@@ -1,5 +1,13 @@
 # ClickHouse BYOC AWS Onboarding — Management Role
 
+> [!WARNING]
+> **Deprecated.** This module moved to
+> [ClickHouse/terraform-aws-byoc-onboarding](https://github.com/ClickHouse/terraform-aws-byoc-onboarding)
+> and is published on the Terraform Registry as
+> [`ClickHouse/byoc-onboarding/aws`](https://registry.terraform.io/modules/ClickHouse/byoc-onboarding/aws).
+> `v2.5.1` is the last release from this repository. See
+> [Migrating](../../README.md#migrating).
+
 > **GENERATED MODULE — do not edit.**
 > This module is generated and published automatically by ClickHouse.
 > Manual edits will be overwritten by the next sync.
