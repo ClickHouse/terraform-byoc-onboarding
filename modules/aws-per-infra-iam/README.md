@@ -1,5 +1,13 @@
 # ClickHouse BYOC AWS Onboarding — Per-Infra IAM
 
+> [!WARNING]
+> **Deprecated.** This module moved to
+> [`modules/per-infra-iam`](https://github.com/ClickHouse/terraform-aws-byoc-onboarding/tree/main/modules/per-infra-iam)
+> in ClickHouse/terraform-aws-byoc-onboarding and is published on the
+> Terraform Registry as `ClickHouse/byoc-onboarding/aws//modules/per-infra-iam`.
+> `v2.5.1` is the last release from this repository. See
+> [Migrating](../../README.md#migrating).
+
 > **GENERATED MODULE — do not edit.**
 > This module is generated and published automatically by ClickHouse.
 > Manual edits will be overwritten by the next sync.

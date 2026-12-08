@@ -1,5 +1,13 @@
 # ClickHouse BYOC GCP Onboarding Terraform Module
 
+> [!WARNING]
+> **Deprecated.** This module moved to
+> [ClickHouse/terraform-google-byoc-onboarding](https://github.com/ClickHouse/terraform-google-byoc-onboarding)
+> and is published on the Terraform Registry as
+> [`ClickHouse/byoc-onboarding/google`](https://registry.terraform.io/modules/ClickHouse/byoc-onboarding/google).
+> `v2.5.1` is the last release from this repository. See
+> [Migrating](../../README.md#migrating).
+
 This repository contains Terraform module to bootstrap a BYOC GCP project for ClickHouse Cloud.
 
 ## Usage

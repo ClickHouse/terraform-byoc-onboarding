@@ -1,5 +1,13 @@
 # ClickHouse BYOC Azure Onboarding Terraform Module
 
+> [!WARNING]
+> **Deprecated.** This module moved to
+> [ClickHouse/terraform-azurerm-byoc-onboarding](https://github.com/ClickHouse/terraform-azurerm-byoc-onboarding)
+> and is published on the Terraform Registry as
+> [`ClickHouse/byoc-onboarding/azurerm`](https://registry.terraform.io/modules/ClickHouse/byoc-onboarding/azurerm).
+> `v2.5.1` is the last release from this repository. See
+> [Migrating](../../README.md#migrating).
+
 This repository contains Terraform module to bootstrap a BYOC Azure tenant & subscription for ClickHouse Cloud.
 
 In accordance with Azure guidance for cross-tenant authentication, the module provisions the multitenant application as an Enterprise Application (service principal) in the target tenant and assigns it the required permissions scoped to the target subscription. This allows the ClickHouse provisioner to create Azure resources in the target subscription.
